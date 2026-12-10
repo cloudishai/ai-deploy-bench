@@ -284,6 +284,8 @@ class Site:
         shutil.copyfile(HERE / "static" / "favicon.svg", self.out / "favicon.svg")
         # Bing Webmaster Tools ownership verification file (served at the site root).
         shutil.copyfile(HERE / "static" / "BingSiteAuth.xml", self.out / "BingSiteAuth.xml")
+        # IndexNow key file (served at the site root).
+        shutil.copyfile(HERE / "static" / "351b32fabd5cff0a1899180333cea5f7.txt", self.out / "351b32fabd5cff0a1899180333cea5f7.txt")
 
         full = [r for r in self.runs if r.full]
         latest = full[-1] if full else (self.runs[-1] if self.runs else None)
