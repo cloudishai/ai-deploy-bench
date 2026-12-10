@@ -282,6 +282,8 @@ class Site:
             shutil.copyfile(source, static / source.name)
             self.assets[source.name] = hashlib.sha256(source.read_bytes()).hexdigest()[:10]
         shutil.copyfile(HERE / "static" / "favicon.svg", self.out / "favicon.svg")
+        # Bing Webmaster Tools ownership verification file (served at the site root).
+        shutil.copyfile(HERE / "static" / "BingSiteAuth.xml", self.out / "BingSiteAuth.xml")
 
         full = [r for r in self.runs if r.full]
         latest = full[-1] if full else (self.runs[-1] if self.runs else None)
